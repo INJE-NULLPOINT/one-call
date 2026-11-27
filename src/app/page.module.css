@@ -1,0 +1,517 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-bottom: 32px;
+  animation: enter 480ms var(--oc-ease) both;
+}
+
+/* 첫 화면 위쪽만 브랜드 색을 아주 옅게 깐다(inje-map 홈과 같은 첫인상). */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px var(--oc-gutter) 8px;
+  background: linear-gradient(180deg, var(--oc-primary-soft), transparent 85%);
+}
+
+.heroTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.wordmark {
+  font-family: var(--oc-font-title);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--oc-primary);
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.headline {
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  white-space: pre-line;
+}
+
+.sub {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--oc-gray-400);
+}
+
+/* 가장 중요한 동작. 화면에서 유일하게 브랜드 색을 꽉 채운다. 분류를 몰라도 이것만 누르면 된다. */
+.start {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 84px;
+  padding: 16px 16px 16px 18px;
+  border-radius: var(--oc-radius-lg);
+  background: var(--oc-primary);
+  color: var(--oc-white);
+  box-shadow: var(--oc-shadow-md);
+  transition:
+    transform 150ms ease-out,
+    filter 200ms ease-out;
+}
+
+.start:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) {
+  .start:hover {
+    filter: brightness(1.06);
+  }
+}
+
+.start > svg {
+  flex: none;
+}
+
+.startIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--oc-white) 20%, transparent);
+}
+
+.startText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.startText strong {
+  font-family: var(--oc-font-title);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.startText span {
+  font-size: 16px;
+  opacity: 0.92;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 var(--oc-gutter);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 예시 데이터를 실제로 오해하지 않게 눈에 띄는 색으로 단다. */
+.sample {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--oc-wait-soft);
+  color: var(--oc-wait);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sectionTitle {
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  border-radius: var(--oc-radius-lg);
+  background: var(--oc-surface);
+  padding: 4px 16px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+}
+
+.step + .step {
+  border-top: 1px solid var(--oc-line);
+}
+
+.stepNum {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--oc-bg);
+  color: var(--oc-primary);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: var(--oc-shadow-sm);
+}
+
+.stepText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stepText strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.stepText span {
+  font-size: 14px;
+  color: var(--oc-gray-400);
+}
+
+.region {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--oc-bg);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--oc-primary);
+  box-shadow: var(--oc-shadow-sm);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+}
+
+.filter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  height: 100%;
+  padding: 14px;
+  border-radius: var(--oc-radius-lg);
+  background: var(--oc-surface);
+  transition:
+    transform 150ms ease-out,
+    background-color 200ms ease-out;
+}
+
+.filter:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) {
+  .filter:hover {
+    background: var(--oc-primary-soft);
+  }
+}
+
+.filterIcon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  background: var(--oc-bg);
+  color: var(--oc-primary);
+  box-shadow: var(--oc-shadow-sm);
+}
+
+.filterLabel {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.filterDesc {
+  font-size: 14px;
+  color: var(--oc-gray-400);
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  opacity: 0.5;
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  border-bottom: 1px solid var(--oc-line);
+}
+
+.resultMain {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.resultName {
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resultMeta {
+  font-size: 14px;
+  color: var(--oc-gray-400);
+}
+
+/* 결과는 받아줌/대기/마감 세 가지뿐. 색과 함께 글자로도 구분한다. */
+.badge {
+  flex: none;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.badge[data-status='ok'] {
+  background: var(--oc-ok-soft);
+  color: var(--oc-ok);
+}
+
+.badge[data-status='wait'] {
+  background: var(--oc-wait-soft);
+  color: var(--oc-wait);
+}
+
+.badge[data-status='closed'] {
+  background: var(--oc-surface);
+  color: var(--oc-gray-400);
+}
+
+.note {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--oc-gray-400);
+}
+
+.guardian {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 16px;
+  border-radius: var(--oc-radius-lg);
+  border: 1px solid var(--oc-line-strong);
+  transition:
+    transform 150ms ease-out,
+    background-color 200ms ease-out;
+}
+
+.guardian:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) {
+  .guardian:hover {
+    background: var(--oc-surface);
+  }
+}
+
+.guardian > svg {
+  flex: none;
+  color: var(--oc-gray-400);
+}
+
+.guardianIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: var(--oc-primary-soft);
+  color: var(--oc-primary);
+}
+
+.guardianText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.guardianHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 아직 없는 화면이라 누르기 전에 알린다. */
+.guardianText .pending {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--oc-surface);
+  color: var(--oc-gray-400);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.guardianText strong {
+  font-family: var(--oc-font-title);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.guardianText > span:last-child {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--oc-gray-400);
+}
+
+.disclaimer {
+  padding: 0 var(--oc-gutter);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--oc-gray-400);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* 왜 한번콜인가요: 짧은 설명 + 숫자 카드 3개 */
+.lead {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--oc-gray-400);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 12px;
+  border-radius: var(--oc-radius-lg);
+  background: var(--oc-surface);
+}
+
+.statValue {
+  font-family: var(--oc-font-title);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--oc-primary);
+}
+
+.statLabel {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.statNote {
+  font-size: 13px;
+  color: var(--oc-gray-400);
+}
+
+.source {
+  font-size: 13px;
+  color: var(--oc-gray-400);
+}
+
+/* 구급대원 안내: 시민 화면을 방해하지 않게 테두리 카드로 작게 */
+.ems {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--oc-radius-lg);
+  border: 1px solid var(--oc-line-strong);
+  transition: transform 150ms ease-out, background-color 200ms ease-out;
+}
+
+.ems:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) {
+  .ems:hover {
+    background: var(--oc-surface);
+  }
+}
+
+.ems > svg {
+  flex: none;
+  color: var(--oc-gray-400);
+}
+
+.emsIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: var(--oc-danger-soft);
+  color: var(--oc-danger);
+}
+
+.emsText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.emsText strong {
+  font-family: var(--oc-font-title);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.emsText span {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--oc-gray-400);
+}

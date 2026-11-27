@@ -1,0 +1,34 @@
+.icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  vertical-align: -3px;
+  margin-right: 6px;
+  color: var(--oc-gray-400);
+}
+
+.icon[data-kind='ok'] {
+  color: var(--oc-ok);
+}
+
+.icon[data-kind='closed'],
+.icon[data-kind='blocked'],
+.icon[data-kind='siren'],
+.icon[data-kind='error'] {
+  color: var(--oc-danger);
+}
+
+.icon[data-kind='wait'],
+.icon[data-kind='callback'],
+.icon[data-kind='demo'] {
+  color: var(--oc-wait);
+}
+
+.icon[data-kind='ai'],
+.icon[data-kind='dialing'],
+.icon[data-kind='ringing'],
+.icon[data-kind='answered'],
+.icon[data-kind='pin'] {
+  color: var(--oc-primary);
+}

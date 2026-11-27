@@ -1,0 +1,268 @@
+/* 진행판·결과 카드. 고령자도 읽기 쉽게: 제목 22px+, 본문 16px+, 버튼 52px+ */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 var(--oc-gutter) 12px;
+  padding: 20px;
+  border: 2px solid var(--oc-line-strong);
+  border-radius: var(--oc-radius-lg);
+  background: var(--oc-bg);
+  box-shadow: var(--oc-shadow-md);
+  animation: rise 360ms var(--oc-ease) both;
+}
+
+.card[data-tone='ok'] {
+  border-color: var(--oc-ok);
+}
+
+.card[data-tone='wait'],
+.card[data-tone='callback'] {
+  border-color: var(--oc-wait);
+}
+
+.card[data-tone='none'] {
+  border-color: var(--oc-danger);
+}
+
+.card[data-tone='progress'] {
+  border-color: color-mix(in srgb, var(--oc-primary) 45%, transparent);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* 실제 전화로 오해하지 않도록 늘 보이는 주황 데모 꼬리표 */
+.badge {
+  margin-left: auto;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--oc-wait);
+  color: var(--oc-white);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.spinner {
+  width: 26px;
+  height: 26px;
+  border: 3px solid var(--oc-primary-soft);
+  border-top-color: var(--oc-primary);
+  border-radius: 50%;
+  animation: spin 900ms linear infinite;
+}
+
+.pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--oc-surface);
+  color: var(--oc-gray-400);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pill[data-status='ok'] {
+  background: var(--oc-ok-soft);
+  color: var(--oc-ok);
+}
+
+.pill[data-status='wait'],
+.pill[data-status='callback'] {
+  background: var(--oc-wait-soft);
+  color: var(--oc-wait);
+}
+
+.pill[data-status='closed'] {
+  background: var(--oc-danger-soft);
+  color: var(--oc-danger);
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.name {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+
+.body {
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.sub {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--oc-gray-400);
+}
+
+.when {
+  font-size: 16px;
+  color: var(--oc-gray-400);
+}
+
+.quote {
+  padding: 10px 14px;
+  border-left: 4px solid var(--oc-line-strong);
+  border-radius: 4px;
+  background: var(--oc-surface);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.primary,
+.secondary,
+.danger {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 0 14px;
+  border-radius: var(--oc-radius-md);
+  font-size: 18px;
+  font-weight: 700;
+  transition: transform 150ms ease-out;
+}
+
+.primary:active,
+.secondary:active,
+.danger:active {
+  transform: scale(0.97);
+}
+
+.primary {
+  background: var(--oc-ok);
+  color: var(--oc-white);
+}
+
+.primary span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.2;
+}
+
+.small {
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.secondary {
+  min-height: 52px;
+  background: var(--oc-surface);
+  color: var(--oc-fg);
+  font-size: 17px;
+}
+
+.danger {
+  min-height: 64px;
+  background: var(--oc-danger);
+  color: var(--oc-white);
+  font-size: 22px;
+}
+
+.details {
+  border-top: 1px solid var(--oc-line);
+  padding-top: 8px;
+}
+
+.details summary {
+  padding: 8px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--oc-gray-400);
+  cursor: pointer;
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 8px 12px;
+  border: 1px dashed color-mix(in srgb, var(--oc-wait) 55%, transparent);
+  border-radius: var(--oc-radius-sm);
+  background: var(--oc-wait-soft);
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.others {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+  padding-top: 4px;
+}
+
+.others li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.otherName {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.reason {
+  flex-basis: 100%;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--oc-gray-400);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}

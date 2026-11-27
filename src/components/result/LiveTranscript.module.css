@@ -1,0 +1,125 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--oc-radius-md);
+  background: var(--oc-surface);
+}
+
+.wrap[data-tone='dark'] {
+  background: color-mix(in srgb, var(--oc-white) 8%, transparent);
+  color: var(--oc-white);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--oc-gray-400);
+}
+
+.wrap[data-tone='dark'] .head {
+  color: color-mix(in srgb, var(--oc-white) 70%, transparent);
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--oc-danger);
+  color: var(--oc-white);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.live::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: blink 1s steps(2, start) infinite;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.msg {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 90%;
+}
+
+.msg[data-who='ai'] {
+  align-self: flex-start;
+}
+
+.msg[data-who='callee'] {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.who {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--oc-gray-400);
+}
+
+.wrap[data-tone='dark'] .who {
+  color: color-mix(in srgb, var(--oc-white) 70%, transparent);
+}
+
+.msg[data-who='ai'] .who svg {
+  color: var(--oc-primary);
+}
+
+.text {
+  padding: 9px 12px;
+  border-radius: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.msg[data-who='ai'] .text {
+  border-top-left-radius: 4px;
+  background: var(--oc-bg);
+  color: var(--oc-fg);
+  box-shadow: var(--oc-shadow-sm);
+}
+
+.msg[data-who='callee'] .text {
+  border-top-right-radius: 4px;
+  background: var(--oc-primary);
+  color: var(--oc-white);
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: currentColor;
+  animation: blink 0.9s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}

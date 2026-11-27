@@ -1,0 +1,9 @@
+.box {
+  padding: 40px 20px;
+  border-radius: var(--oc-radius-lg);
+  background: var(--oc-surface);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--oc-gray-400);
+  text-align: center;
+}

@@ -1,0 +1,89 @@
+{
+  "_설명": "데모 전용 연락처. 실제 병원·119가 아니라 임시 가상 010 번호다. 앱은 이 번호로 실제 전화를 걸지 않고 통화를 시뮬레이션한다. 병원을 추가·수정하려면 hospitals에 항목을 넣는다.",
+  "_category": "child=소아(달빛어린이병원), injury=야간 경증 외상(봉합·엑스레이), general=일반 의원(발열·복통·감기), pharmacy=심야약국",
+  "_demoResult": "status는 ok(받아줌) | wait(대기, waitMin 분) | closed(마감). reply는 병원 쪽 가상 응답 자막.",
+  "emergency": {
+    "name": "119 (데모)",
+    "phone": "010-0000-0119"
+  },
+  "hospitals": [
+    {
+      "id": "a",
+      "name": "A 병원",
+      "area": "부산 강서구 명지동",
+      "category": [
+        "child",
+        "injury",
+        "general",
+        "pharmacy"
+      ],
+      "phone": "010-0000-0001",
+      "etaMin": 18,
+      "demoResult": {
+        "status": "ok",
+        "reply": "네, 오세요. 접수는 밤 11시까지 받아요."
+      }
+    },
+    {
+      "id": "b",
+      "name": "B 병원",
+      "area": "부산 사하구 하단동",
+      "category": [
+        "child",
+        "injury",
+        "general",
+        "pharmacy"
+      ],
+      "phone": "010-0000-0002",
+      "etaMin": 24,
+      "demoResult": {
+        "status": "wait",
+        "waitMin": 20,
+        "reply": "지금 대기가 있어서 도착하시면 20분 정도 기다리셔야 해요."
+      }
+    }
+  ],
+  "_ers": "구급대원용(/ems) 응급실 목록. capabilities로 필요 처치를 맞춘다. demoResult는 실제 발신이 꺼졌을 때의 시뮬레이션 응답(ok=수용, wait=조건부, closed=불가).",
+  "ers": [
+    {
+      "id": "er-a",
+      "name": "A 병원 응급실",
+      "area": "부산 강서구 명지동",
+      "phone": "010-0000-0001",
+      "etaMin": 9,
+      "capabilities": [
+        "cardio",
+        "stroke",
+        "trauma",
+        "pediatric",
+        "obstetric",
+        "general"
+      ],
+      "demoResult": {
+        "status": "closed",
+        "reply": "죄송합니다. 지금 응급실 병상이 다 찼고 심장내과 당직도 수술 중이라 수용이 어렵습니다.",
+        "note": "병상 없음 · 심장내과 수술 중"
+      }
+    },
+    {
+      "id": "er-b",
+      "name": "B 병원 응급실",
+      "area": "부산 사하구 하단동",
+      "phone": "010-0000-0002",
+      "etaMin": 17,
+      "capabilities": [
+        "cardio",
+        "stroke",
+        "trauma",
+        "pediatric",
+        "obstetric",
+        "general"
+      ],
+      "demoResult": {
+        "status": "ok",
+        "reply": "네, 수용 가능합니다. 도착 전에 소생실 준비해 두겠습니다.",
+        "note": "수용 · 소생실 준비"
+      }
+    }
+  ]
+}
