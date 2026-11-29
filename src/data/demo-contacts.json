@@ -1,5 +1,5 @@
 {
-  "_설명": "데모 전용 연락처. 실제 병원·119가 아니라 임시 가상 010 번호다. 앱은 이 번호로 실제 전화를 걸지 않고 통화를 시뮬레이션한다. 병원을 추가·수정하려면 hospitals에 항목을 넣는다.",
+  "_설명": "데모 전용 연락처. 실제 병원·119가 아니라 예시 번호(010-0000-xxxx)다. 실제 발신할 데모용 번호는 저장소에 두지 않고 .env.local의 DEMO_PHONE_119·DEMO_PHONE_A·DEMO_PHONE_B에 넣는다. 앱은 이 번호로 실제 전화를 걸지 않고 통화를 시뮬레이션한다. 병원을 추가·수정하려면 hospitals에 항목을 넣는다.",
   "_category": "child=소아(달빛어린이병원), injury=야간 경증 외상(봉합·엑스레이), general=일반 의원(발열·복통·감기), pharmacy=심야약국",
   "_demoResult": "status는 ok(받아줌) | wait(대기, waitMin 분) | closed(마감). reply는 병원 쪽 가상 응답 자막.",
   "emergency": {

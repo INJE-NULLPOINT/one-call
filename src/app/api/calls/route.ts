@@ -27,6 +27,21 @@ type Body =
 
 const g = globalThis as unknown as { __oneCallBusy?: boolean };
 
+// 실제 데모용 번호는 저장소에 두지 않는다. 서버만 .env.local의 DEMO_PHONE_*에서 읽는다.
+// 값이 없으면 실제 발신은 거부되고(빈 번호 → 안전장치 2), 테스트 전화기 모드에서만 JSON의 예시 번호를 쓴다.
+const PHONE_ENV: Record<string, string> = {
+  emergency: 'DEMO_PHONE_119',
+  a: 'DEMO_PHONE_A',
+  'er-a': 'DEMO_PHONE_A',
+  b: 'DEMO_PHONE_B',
+  'er-b': 'DEMO_PHONE_B',
+};
+function dialPhone(id: string, example: string, test: boolean): string {
+  const real = PHONE_ENV[id] ? process.env[PHONE_ENV[id]] : undefined;
+  if (real) return real;
+  return test ? example : '';
+}
+
 export async function POST(req: Request) {
   // 테스트 전화기 모드(VOIP_TEST_PHONE=1)가 켜져 있으면 통신사로 절대 걸지 않고 /test-phone 화면으로 건다(요금 없음).
   // 실제 발신 스위치보다 먼저 본다 — 둘 다 켜져 있어도 테스트 전화기가 이긴다.
@@ -41,20 +56,20 @@ export async function POST(req: Request) {
   const body = (await req.json().catch(() => ({}))) as Body;
   const targets =
     body.mode === 'emergency'
-      ? [{ id: 'emergency', name: EMERGENCY.name, area: '', phone: EMERGENCY.phone, etaMin: 0 }]
+      ? [{ id: 'emergency', name: EMERGENCY.name, area: '', phone: dialPhone('emergency', EMERGENCY.phone, TEST), etaMin: 0 }]
       : body.mode === 'ems'
         ? pickErs(body.needs ?? []).map((e) => ({
             id: e.id,
             name: e.name,
             area: e.area,
-            phone: e.phone,
+            phone: dialPhone(e.id, e.phone, TEST),
             etaMin: e.etaMin,
           })) // 도착 시간은 병원마다 다르다
         : pickCandidates(body.category ?? 'general').map((h) => ({
             id: h.id,
             name: h.name,
             area: h.area,
-            phone: h.phone,
+            phone: dialPhone(h.id, h.phone, TEST),
             etaMin: h.etaMin,
           }));
 

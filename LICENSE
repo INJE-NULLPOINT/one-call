@@ -1,0 +1,15 @@
+Copyright (c) 2026 NULLPOINT. All rights reserved.
+
+이 프로젝트(한번콜, one-call)의 저작권은 NULLPOINT가 소유합니다.
+저작권자의 사전 서면 허락 없이 이 저장소의 코드, 문서, 이미지 등
+전부 또는 일부를 배포, 복제, 수정하는 것을 금지합니다.
+
+This software and its associated documentation, images and other files
+are the proprietary property of NULLPOINT. No part of this repository may
+be distributed, reproduced or modified without the prior written permission
+of the copyright holder.
+
+단, 프로젝트에 포함된 오픈소스 구성 요소(public/fonts/line-seed-kr의
+LINE Seed KR 글꼴 등)와 외부 라이브러리는 각자의 라이선스를 따릅니다.
+Third-party components included in this repository remain subject to
+their own licenses.
